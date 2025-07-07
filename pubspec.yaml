@@ -2,7 +2,7 @@ name: radio
 description: A starting point for Dart libraries or applications.
 version: 1.0.0
 publish_to: https://neuro-pm.com/git/api/packages/cssi/pub
-repository: https://github.com/amirdahal/radio_lib_test.git
+repository: https://neuro-pm.com/git/CSSI/RadioLibraryFlutter.git
 
 environment:
   sdk: ^3.8.1
