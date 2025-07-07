@@ -1,0 +1,151 @@
+library;
+
+import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:radio/src/internal/ax25_codec.dart';
+import 'package:radio/src/internal/event_handler.dart';
+import 'package:radio/src/internal/reply_body.dart';
+import 'package:radio/src/internal/reply_status.dart';
+import 'package:radio/src/models/aprs_setting.dart';
+import 'package:radio/src/models/device_info.dart';
+import 'package:radio/src/models/power_status.dart';
+import 'package:radio/src/models/radio_setting.dart';
+import 'package:radio/src/models/rfchannel.dart';
+import 'package:radio/src/public.dart';
+
+import 'src/radio_service.dart';
+
+export 'src/models/radio_setting.dart' hide SettingReplyBody;
+export 'src/public.dart' hide AprsPacket;
+export 'src/models/status.dart';
+export 'src/models/power_status.dart' show PowerStatusType;
+
+class Radio {
+  final BluetoothDevice _device;
+  late final RadioService _service;
+
+  late RadioSetting radioSetting;
+  late AprsSetting aprsSetting;
+  late DeviceInfo deviceInfo;
+  late List<RfChannel> channels;
+
+  final Ax25Codec _codec = Ax25Codec();
+
+  late final void Function(RadioEvents eventType, dynamic data) _eventCallback;
+
+  Radio(this._device) {
+    _service = RadioService(_device);
+  }
+
+  Future<void> connect() async {
+    await _service.connect();
+    await _initialize();
+  }
+
+  void _listenToMessages() {
+    _service.incomingMessages.listen((message) {
+      decodeMessage(message, _eventCallback);
+    });
+  }
+
+  Future<dynamic> powerStatus(PowerStatusType powerStatusType) async {
+    return await _service.getPowerStatus(powerStatusType);
+  }
+
+  Future<int> batteryLevel() async {
+    return await _service.getPowerStatus(PowerStatusType.batteryLevel);
+  }
+
+  Future<int> batteryLevelAsPercentage() async {
+    return await _service.getPowerStatus(
+      PowerStatusType.batteryLevelAsPercentage,
+    );
+  }
+
+  Future<int> rcBatteryLevel() async {
+    return await _service.getPowerStatus(PowerStatusType.rcbatteryLevel);
+  }
+
+  Future<double> batteryVoltage() async {
+    BatteryVoltageStatus btVoltage = await _service.getPowerStatus(
+      PowerStatusType.batteryVoltage,
+    );
+    return btVoltage.batteryVoltage;
+  }
+
+  Future<void> _initialize() async {
+    deviceInfo = await _service.readDeviceInfo();
+    radioSetting = await _service.readRadioSettings();
+    aprsSetting = await _service.readAprsSettings();
+    channels = await _service.readChannels(deviceInfo.channelCount);
+  }
+
+  Future<ReplyStatus> setRadioSettings(RadioSetting setting) async {
+    WriteRadioReplyBody reply = await _service.writeRadioSetting(setting);
+    if (reply.status == ReplyStatus.success) {
+      radioSetting = setting;
+    }
+    return reply.status;
+  }
+
+  Future<ReplyStatus> setAprsSettings(AprsSetting setting) async {
+    WriteRadioReplyBody reply = await _service.writeAprsSetting(setting);
+    if (reply.status == ReplyStatus.success) {
+      aprsSetting = setting;
+    }
+    return reply.status;
+  }
+
+  Future<ReplyStatus> setChannel(RfChannel channel) async {
+    WriteRadioReplyBody reply = await _service.writeChannel(channel);
+    if (reply.status == ReplyStatus.success) {
+      int index = channels.indexWhere(
+        (ch) => ch.channelId == channel.channelId,
+      );
+      channels[index] = channel;
+    }
+    return reply.status;
+  }
+
+  int _getAprsChannel() {
+    return channels
+            .firstWhere((ch) => ch.nameStr.toLowerCase() == "aprs")
+            .channelId |
+        29;
+  }
+
+  Future<void> sendMessage({
+    required String recipient,
+    required String message,
+    required int messageId,
+    String destCall = "APN000",
+  }) async {
+    var callsign = aprsSetting.aprsCallsign;
+    var ssid = aprsSetting.aprsSsid;
+
+    if (callsign.isEmpty || ssid.isNaN || ssid.isNegative) {
+      throw UnsupportedError("Please verify your APRS callsign and ssid");
+    }
+
+    var srcCall = '$callsign-$ssid';
+
+    var ax25Packet = _codec.buildAprsMessage(
+      destCall: destCall,
+      srcCall: srcCall,
+      digipeaters: ["WIDE1-1", "WIDE2-1"],
+      recipient: recipient,
+      message: '$message{$messageId',
+    );
+
+    await _service.sendTncData(ax25Packet, _getAprsChannel());
+  }
+
+  Future<void> addEventHandler(
+    void Function(RadioEvents eventType, dynamic data) callback,
+  ) async {
+    _eventCallback = callback;
+    _listenToMessages();
+    await _service.enableNotification();
+  }
+
+  void dispose() => _service.dispose();
+}
