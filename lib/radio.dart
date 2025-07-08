@@ -15,6 +15,7 @@ import 'package:radio/src/public.dart';
 
 import 'src/radio_service.dart';
 
+export 'src/internal/reply_status.dart' show ReplyStatus;
 export 'src/models/aprs_setting.dart' show AprsSetting, PacketFormat;
 export 'src/models/power_status.dart' show PowerStatusType;
 export 'src/models/radio_setting.dart' hide SettingReplyBody;
