@@ -18,7 +18,8 @@ import 'src/radio_service.dart';
 export 'src/models/aprs_setting.dart' show AprsSetting, PacketFormat;
 export 'src/models/power_status.dart' show PowerStatusType;
 export 'src/models/radio_setting.dart' hide SettingReplyBody;
-export 'src/models/rfchannel.dart' show RfChannel;
+export 'src/models/rfchannel.dart'
+    show RfChannel, ModulationType, BandwidthType;
 export 'src/models/status.dart';
 export 'src/public.dart' hide AprsPacket;
 
