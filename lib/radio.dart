@@ -91,6 +91,8 @@ class Radio {
     if (reply.status == ReplyStatus.success) {
       radioSetting = setting;
     }
+    await _service.readRadioSettings();
+    _eventCallback(RadioEvents.radioSettingChanged, radioSetting);
     return reply.status;
   }
 
