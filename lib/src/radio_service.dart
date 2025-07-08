@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:radio/radio.dart';
 import 'package:radio/src/internal/reply_body.dart';
 import 'package:radio/src/internal/reply_status.dart';
 import 'package:radio/src/models/aprs_setting.dart';
@@ -109,6 +110,20 @@ class RadioService {
     }
 
     return channels;
+  }
+
+  Future<Status> readRadioStatus() async {
+    final request = Message.withCommandEnum(
+      commandGroup: CommandGroup.basic,
+      isReply: false,
+      command: BasicCommand.readHtStatus,
+    );
+
+    StatusReplyBody statusReplyBody = await _ble.sendRequest(
+      request,
+      StatusReplyBody.fromBytes,
+    );
+    return statusReplyBody.radioStatus;
   }
 
   Future<WriteRadioReplyBody> writeRadioSetting(RadioSetting setting) async {

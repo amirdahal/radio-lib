@@ -10,14 +10,17 @@ import 'package:radio/src/models/device_info.dart';
 import 'package:radio/src/models/power_status.dart';
 import 'package:radio/src/models/radio_setting.dart';
 import 'package:radio/src/models/rfchannel.dart';
+import 'package:radio/src/models/status.dart';
 import 'package:radio/src/public.dart';
 
 import 'src/radio_service.dart';
 
-export 'src/models/radio_setting.dart' hide SettingReplyBody;
-export 'src/public.dart' hide AprsPacket;
-export 'src/models/status.dart';
+export 'src/models/aprs_setting.dart' show AprsSetting, PacketFormat;
 export 'src/models/power_status.dart' show PowerStatusType;
+export 'src/models/radio_setting.dart' hide SettingReplyBody;
+export 'src/models/rfchannel.dart' show RfChannel;
+export 'src/models/status.dart';
+export 'src/public.dart' hide AprsPacket;
 
 class Radio {
   final BluetoothDevice _device;
@@ -27,6 +30,7 @@ class Radio {
   late AprsSetting aprsSetting;
   late DeviceInfo deviceInfo;
   late List<RfChannel> channels;
+  late Status status;
 
   final Ax25Codec _codec = Ax25Codec();
 
@@ -77,6 +81,7 @@ class Radio {
     radioSetting = await _service.readRadioSettings();
     aprsSetting = await _service.readAprsSettings();
     channels = await _service.readChannels(deviceInfo.channelCount);
+    status = await _service.readRadioStatus();
   }
 
   Future<ReplyStatus> setRadioSettings(RadioSetting setting) async {

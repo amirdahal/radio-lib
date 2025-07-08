@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:radio/src/internal/bit_buffer.dart';
 import 'package:radio/src/models/rfchannel.dart' show Scale;
 
+import '../internal/reply_status.dart';
+
 enum ChannelType {
   // ignore: constant_identifier_names
   OFF(0),
@@ -132,5 +134,24 @@ class Status {
       'rssi': rssi,
       'currRegion': currRegion,
     };
+  }
+}
+
+class StatusReplyBody {
+  final ReplyStatus status;
+  final Status radioStatus;
+
+  StatusReplyBody({required this.status, required this.radioStatus});
+
+  factory StatusReplyBody.fromBytes(List<int> response) {
+    if (response.length < 4) {
+      throw FormatException("Invalid reply length");
+    }
+
+    final statusByte = response[0];
+    final status = ReplyStatus.fromByte(statusByte);
+    final info = Status.fromBytes(Uint8List.fromList(response.sublist(1)));
+
+    return StatusReplyBody(status: status, radioStatus: info);
   }
 }
