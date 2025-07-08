@@ -98,7 +98,7 @@ class BLEComm {
       await responseSub.cancel();
 
       final message = Message.fromBytes(rawResponse);
-      if (!message.isReply) throw Exception("Received message is not a reply");
+      // if (!message.isReply) throw Exception("Received message is not a reply");
 
       return parser(message.body);
     } on TimeoutException {
