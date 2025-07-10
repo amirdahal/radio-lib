@@ -101,6 +101,7 @@ class Radio {
     if (reply.status == ReplyStatus.success) {
       aprsSetting = setting;
     }
+    _eventCallback(RadioEvents.aprsSettingChanged, aprsSetting);
     return reply.status;
   }
 

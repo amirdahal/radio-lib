@@ -41,10 +41,10 @@ void filterEvent(EventNotificationBody event, dynamic callback) {
       }
       break;
     case RadioEvent.htSettingsChanged:
-      callback(RadioEvents.radioSettingChanged, null);
+      // callback(RadioEvents.radioSettingChanged, null);
       break;
     case RadioEvent.bssSettingsChanged:
-      callback(RadioEvents.aprsSettingChanged, null);
+    // callback(RadioEvents.aprsSettingChanged, null);
     case RadioEvent.htStatusChanged:
       Status status = event.event.status;
       callback(RadioEvents.radioStatusChanged, status);
