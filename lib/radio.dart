@@ -1,6 +1,6 @@
 library;
 
-import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:flutter_blue_plus_windows/flutter_blue_plus_windows.dart';
 import 'package:radio/src/internal/ax25_codec.dart';
 import 'package:radio/src/internal/event_handler.dart';
 import 'package:radio/src/internal/reply_body.dart';

@@ -9,7 +9,8 @@ environment:
 
 # Add regular dependencies here.
 dependencies:
-  flutter_blue_plus: ^1.35.5
+  flutter_blue_plus_windows: ^1.26.1
+  # flutter_blue_plus: ^1.35.5
   # path: ^1.8.0
 
 dev_dependencies:

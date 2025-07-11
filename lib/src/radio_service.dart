@@ -1,9 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:flutter_blue_plus_windows/flutter_blue_plus_windows.dart';
 import 'package:radio/radio.dart';
 import 'package:radio/src/internal/reply_body.dart';
-import 'package:radio/src/internal/reply_status.dart';
 import 'package:radio/src/models/aprs_setting.dart';
 import 'package:radio/src/models/device_info.dart';
 import 'package:radio/src/models/notification.dart';
