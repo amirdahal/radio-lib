@@ -93,6 +93,7 @@ class Radio {
     }
     // await _service.readRadioSettings();
     _eventCallback(RadioEvents.radioSettingChanged, radioSetting);
+    // print("Setting update: ${reply.status}");
     return reply.status;
   }
 

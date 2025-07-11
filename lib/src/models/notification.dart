@@ -37,6 +37,14 @@ class HTSettingsChangedEvent {
   Map<String, dynamic> toMap() => {'settings': settings.toMap()};
 }
 
+class BssSettingsChangedEvent {
+  final AprsSetting settings;
+
+  BssSettingsChangedEvent(this.settings);
+
+  Map<String, dynamic> toMap() => {'settings': settings.toMap()};
+}
+
 class DataRxdEvent {
   final TncDataFragment tncDataFragment;
 
@@ -96,8 +104,6 @@ class EventNotificationBody {
           'Invalid size for HTChChangedEvent: ${remainingBytes.length} bytes',
         );
       case RadioEvent.htSettingsChanged:
-        print("Ht setting changed event");
-        print("Setting changed all bytes: $bytes");
         return EventNotificationBody(
           eventType: eventType,
           event: HTSettingsChangedEvent(RadioSetting.fromBytes(remainingBytes)),
@@ -111,6 +117,11 @@ class EventNotificationBody {
         return EventNotificationBody(
           eventType: eventType,
           event: HTStatusChangedEvent(Status.fromBytes(remainingBytes)),
+        );
+      case RadioEvent.bssSettingsChanged:
+        return EventNotificationBody(
+          eventType: eventType,
+          event: BssSettingsChangedEvent(AprsSetting.fromBytes(remainingBytes)),
         );
       default:
         return EventNotificationBody(

@@ -26,7 +26,6 @@ void decodeMessage(Message message, dynamic eventCallback) {
 
 void filterEvent(EventNotificationBody event, dynamic callback) {
   print("Handle ${event.eventType}");
-
   switch (event.eventType) {
     case RadioEvent.dataRxd:
       TncDataFragment data = event.event.tncDataFragment;
@@ -41,9 +40,12 @@ void filterEvent(EventNotificationBody event, dynamic callback) {
       }
       break;
     case RadioEvent.htSettingsChanged:
-      // callback(RadioEvents.radioSettingChanged, null);
+      callback(RadioEvents.radioSettingChanged, event.event.settings);
       break;
     case RadioEvent.bssSettingsChanged:
+      // TODO: Check for aprs setting change event
+      print("From aprs event: ${event.event.settings.toMap()}");
+      break;
     // callback(RadioEvents.aprsSettingChanged, null);
     case RadioEvent.htStatusChanged:
       Status status = event.event.status;
