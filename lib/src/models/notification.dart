@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:radio/radio.dart';
 import 'package:radio/src/internal/bit_buffer.dart';
 import 'package:radio/src/internal/command.dart';
-import 'package:radio/src/models/rfchannel.dart';
 import 'package:radio/src/models/tnc_data_fragment.dart';
 
 class RegisterNotificationBody {
@@ -97,6 +96,8 @@ class EventNotificationBody {
           'Invalid size for HTChChangedEvent: ${remainingBytes.length} bytes',
         );
       case RadioEvent.htSettingsChanged:
+        print("Ht setting changed event");
+        print("Setting changed all bytes: $bytes");
         return EventNotificationBody(
           eventType: eventType,
           event: HTSettingsChangedEvent(RadioSetting.fromBytes(remainingBytes)),
