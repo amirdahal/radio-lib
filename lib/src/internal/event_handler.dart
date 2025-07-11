@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:radio/radio.dart';
 import 'package:radio/src/internal/ax25_codec.dart';
 import 'package:radio/src/internal/command.dart';
 import 'package:radio/src/models/message.dart';
@@ -10,7 +11,7 @@ import 'package:radio/src/public.dart';
 
 Ax25Codec codec = Ax25Codec();
 
-void decodeMessage(Message message, dynamic eventCallback) {
+void decodeMessage(Message message, dynamic eventCallback, Radio radio) {
   switch (BasicCommand.fromValue(message.commandValue)) {
     case BasicCommand.unknown:
       throw UnimplementedError();
@@ -18,13 +19,13 @@ void decodeMessage(Message message, dynamic eventCallback) {
       EventNotificationBody event = EventNotificationBody.fromBytes(
         Uint8List.fromList(message.body),
       );
-      filterEvent(event, eventCallback);
+      filterEvent(event, eventCallback, radio);
     default:
       print('');
   }
 }
 
-void filterEvent(EventNotificationBody event, dynamic callback) {
+void filterEvent(EventNotificationBody event, dynamic callback, Radio radio) {
   print("Handle ${event.eventType}");
   switch (event.eventType) {
     case RadioEvent.dataRxd:
@@ -40,6 +41,7 @@ void filterEvent(EventNotificationBody event, dynamic callback) {
       }
       break;
     case RadioEvent.htSettingsChanged:
+      radio.radioSetting = event.event.setting;
       callback(RadioEvents.radioSettingChanged, event.event.settings);
       break;
     case RadioEvent.bssSettingsChanged:

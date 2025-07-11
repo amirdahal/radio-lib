@@ -47,9 +47,9 @@ class Radio {
     await _initialize();
   }
 
-  void _listenToMessages() {
+  void _listenToMessages(Radio radio) {
     _service.incomingMessages.listen((message) {
-      decodeMessage(message, _eventCallback);
+      decodeMessage(message, _eventCallback, radio);
     });
   }
 
@@ -154,7 +154,7 @@ class Radio {
     void Function(RadioEvents eventType, dynamic data) callback,
   ) async {
     _eventCallback = callback;
-    _listenToMessages();
+    _listenToMessages(this);
     await _service.enableNotification();
   }
 
