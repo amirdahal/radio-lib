@@ -41,7 +41,7 @@ void filterEvent(EventNotificationBody event, dynamic callback, Radio radio) {
       }
       break;
     case RadioEvent.htSettingsChanged:
-      radio.radioSetting = event.event.setting;
+      radio.radioSetting = event.event.settings;
       callback(RadioEvents.radioSettingChanged, event.event.settings);
       break;
     case RadioEvent.bssSettingsChanged:
