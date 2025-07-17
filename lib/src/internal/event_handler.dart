@@ -5,7 +5,6 @@ import 'package:radio/src/internal/ax25_codec.dart';
 import 'package:radio/src/internal/command.dart';
 import 'package:radio/src/models/message.dart';
 import 'package:radio/src/models/notification.dart' show EventNotificationBody;
-import 'package:radio/src/models/status.dart' show Status;
 import 'package:radio/src/models/tnc_data_fragment.dart' show TncDataFragment;
 import 'package:radio/src/public.dart';
 

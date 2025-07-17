@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 
 import 'package:flutter_blue_plus_windows/flutter_blue_plus_windows.dart';
 import 'package:radio/radio_exceptions.dart';
@@ -107,10 +108,17 @@ class BLEComm {
     }
   }
 
-  void dispose() {
+  Future<bool> dispose() async {
     _notificationSub.cancel();
     _incomingListener.cancel();
     _notificationStream.close();
     _incomingMessages.close();
+    try {
+      await device.disconnect();
+      return true;
+    } catch (e) {
+      developer.log('Disconnect error: $e');
+      return false;
+    }
   }
 }

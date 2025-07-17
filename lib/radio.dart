@@ -158,5 +158,7 @@ class Radio {
     await _service.enableNotification();
   }
 
-  void dispose() => _service.dispose();
+  Future<bool> dispose() async {
+    return await _service.dispose();
+  }
 }

@@ -194,7 +194,7 @@ class RadioService {
     return powerStatusReplyBody.status?.value;
   }
 
-  void dispose() {
-    _ble.dispose();
+  Future<bool> dispose() async {
+    return await _ble.dispose();
   }
 }
