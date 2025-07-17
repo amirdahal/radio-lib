@@ -159,6 +159,11 @@ class Radio {
   }
 
   Future<bool> dispose() async {
-    return await _service.dispose();
+    bool disconnected = await _service.dispose();
+    if (disconnected) {
+      _eventCallback(RadioEvents.deviceDisconnected, null);
+      return true;
+    }
+    return false;
   }
 }

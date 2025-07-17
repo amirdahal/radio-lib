@@ -5,6 +5,7 @@ enum RadioEvents {
   radioSettingChanged,
   aprsSettingChanged,
   radioStatusChanged,
+  deviceDisconnected,
 }
 
 sealed class AprsPacket {
