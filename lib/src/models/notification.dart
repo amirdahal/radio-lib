@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:typed_data';
 
 import 'package:radio/radio.dart';
@@ -124,6 +125,7 @@ class EventNotificationBody {
           event: BssSettingsChangedEvent(AprsSetting.fromBytes(remainingBytes)),
         );
       default:
+        debugger(message: 'Unknown event received: Event type [${bytes[0]}]');
         return EventNotificationBody(
           eventType: eventType,
           event: UnknownEvent(remainingBytes),
