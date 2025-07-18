@@ -7,6 +7,7 @@ import 'package:radio/src/internal/reply_body.dart';
 import 'package:radio/src/internal/reply_status.dart';
 import 'package:radio/src/models/aprs_setting.dart';
 import 'package:radio/src/models/device_info.dart';
+import 'package:radio/src/models/position.dart';
 import 'package:radio/src/models/power_status.dart';
 import 'package:radio/src/models/radio_setting.dart';
 import 'package:radio/src/models/rfchannel.dart';
@@ -76,6 +77,10 @@ class Radio {
       PowerStatusType.batteryVoltage,
     );
     return btVoltage.batteryVoltage;
+  }
+
+  Future<Position?> position() async {
+    return await _service.getPosition();
   }
 
   Future<void> _initialize() async {

@@ -13,6 +13,7 @@ import 'package:radio/src/models/tnc_data_fragment.dart';
 import 'ble_comm.dart';
 import 'internal/command.dart';
 import 'models/message.dart';
+import 'models/position.dart';
 import 'models/radio_setting.dart';
 
 class RadioService {
@@ -109,6 +110,23 @@ class RadioService {
     }
 
     return channels;
+  }
+
+  Future<Position?> getPosition() async {
+    final request = Message.withCommandEnum(
+      commandGroup: CommandGroup.basic,
+      isReply: false,
+      command: BasicCommand.getPosition,
+    );
+
+    PositionReplyBody positionReplyBody = await _ble.sendRequest(
+      request,
+      PositionReplyBody.fromBytes,
+    );
+    if (positionReplyBody.status == ReplyStatus.success) {
+      return positionReplyBody.position;
+    }
+    return null;
   }
 
   Future<Status> readRadioStatus() async {
