@@ -19,6 +19,7 @@ import 'src/radio_service.dart';
 export 'src/internal/reply_status.dart' show ReplyStatus;
 export 'src/models/aprs_setting.dart' show AprsSetting, PacketFormat;
 export 'src/models/device_info.dart' show DeviceInfo;
+export 'src/models/position.dart' show Position;
 export 'src/models/power_status.dart' show PowerStatusType;
 export 'src/models/radio_setting.dart' hide SettingReplyBody;
 export 'src/models/rfchannel.dart'
