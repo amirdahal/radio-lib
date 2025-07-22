@@ -176,6 +176,19 @@ class RadioService {
     return await _ble.sendRequest(request, WriteRadioReplyBody.fromBytes);
   }
 
+  Future<void> writePosition(Position position) async {
+    final request = Message.withCommandEnum(
+      commandGroup: CommandGroup.basic,
+      isReply: false,
+      command: BasicCommand.setPosition,
+      body: position.toBytes(),
+    );
+
+    await _ble.sendRequest(request, (bytes) {
+      print("Set position bytes: $bytes");
+    });
+  }
+
   Future<void> sendTncData(Uint8List ax25Packet, int aprsChannel) async {
     final fragments = TncDataFragment.fragmentTncData(
       ax25Packet: ax25Packet,

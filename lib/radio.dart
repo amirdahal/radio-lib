@@ -124,6 +124,10 @@ class Radio {
     return reply.status;
   }
 
+  Future<void> setPosition(Position position) async {
+    await _service.writePosition(position);
+  }
+
   int _getAprsChannel() {
     return channels
             .firstWhere((ch) => ch.nameStr.toLowerCase() == "aprs")

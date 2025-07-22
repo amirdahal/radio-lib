@@ -27,7 +27,8 @@ enum BasicCommand {
   writeChannel(14),
   readStatus(5),
   readHtStatus(20),
-  getPosition(76);
+  getPosition(76),
+  setPosition(32);
 
   final int value;
   const BasicCommand(this.value);
