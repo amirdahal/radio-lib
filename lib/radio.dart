@@ -132,7 +132,7 @@ class Radio {
     return channels
             .firstWhere((ch) => ch.nameStr.toLowerCase() == "aprs")
             .channelId |
-        29;
+        3;
   }
 
   Future<void> sendMessage({
@@ -140,6 +140,7 @@ class Radio {
     required String message,
     required int messageId,
     String destCall = "APN000",
+    int? aprsChannelId,
   }) async {
     var callsign = aprsSetting.aprsCallsign;
     var ssid = aprsSetting.aprsSsid;
@@ -158,7 +159,7 @@ class Radio {
       message: '$message{$messageId',
     );
 
-    await _service.sendTncData(ax25Packet, _getAprsChannel());
+    await _service.sendTncData(ax25Packet, aprsChannelId ?? _getAprsChannel());
   }
 
   Future<void> addEventHandler(
